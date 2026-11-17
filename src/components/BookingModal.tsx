@@ -33,6 +33,7 @@ import {
   getAvailability,
   getPublicPackages,
   getPublicPaymentInfo,
+  getPublicProfessionals,
   getPublicServices,
   lookupDni,
 } from "@/services/wellnessService";
@@ -42,6 +43,7 @@ import type {
   DayAvailability,
   PublicPackage,
   PublicPaymentInfo,
+  PublicProfessional,
   PublicService,
   WellnessAlertLevel,
   WellnessPaymentMethod,
@@ -129,6 +131,12 @@ export default function BookingModal({
   const [serviceId, setServiceId] = useState<number | null>(initialServiceId);
   const [date, setDate] = useState(() => todayIso());
   const [time, setTime] = useState("");
+  const [professionalId, setProfessionalId] = useState<number | null>(null);
+  const [professionals, setProfessionals] = useState<PublicProfessional[]>([]);
+  const [professionalsLoading, setProfessionalsLoading] = useState(false);
+  const [professionalsError, setProfessionalsError] = useState<string | null>(
+    null,
+  );
   const [dni, setDni] = useState("");
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
@@ -266,6 +274,54 @@ export default function BookingModal({
     };
   }, [step, serviceId, packageId, date, availabilityRefreshKey]);
 
+  // Profesionales / responsables disponibles para el bloque elegido.
+  useEffect(() => {
+    // Al avanzar a Datos Personales se conserva la especialista elegida; solo
+    // se limpia cuando cambia la fecha, la hora o el servicio.
+    if (step !== 2) return;
+    if (!date || !time || (!serviceId && !packageId)) {
+      const resetTimer = window.setTimeout(() => {
+        setProfessionals([]);
+        setProfessionalsError(null);
+        setProfessionalId(null);
+      }, 0);
+      return () => window.clearTimeout(resetTimer);
+    }
+    let cancelled = false;
+    void (async () => {
+      setProfessionalsLoading(true);
+      setProfessionalsError(null);
+      try {
+        const data = await getPublicProfessionals({
+          serviceId: serviceId ?? undefined,
+          packageId: packageId ?? undefined,
+          date,
+          time,
+        });
+        if (cancelled) return;
+        setProfessionals(data.professionals);
+        setProfessionalId((current) =>
+          current && data.professionals.some((item) => item.id === current)
+            ? current
+            : null,
+        );
+      } catch (error) {
+        if (cancelled) return;
+        setProfessionals([]);
+        setProfessionalsError(
+          error instanceof Error
+            ? error.message
+            : "No pudimos consultar los especialistas disponibles.",
+        );
+      } finally {
+        if (!cancelled) setProfessionalsLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [step, serviceId, packageId, date, time]);
+
   useEffect(() => {
     function handleKey(event: KeyboardEvent) {
       if (event.key === "Escape") requestClose();
@@ -389,6 +445,7 @@ export default function BookingModal({
         email: email.trim(),
         date,
         time,
+        professional_id: professionalId,
         notes: notes.trim(),
         alert_level: alertLevel,
         medical_alerts: medicalAlerts.trim(),
@@ -592,13 +649,20 @@ export default function BookingModal({
               availability={availability}
               loading={availabilityLoading}
               error={availabilityError}
+              professionals={professionals}
+              professionalsLoading={professionalsLoading}
+              professionalsError={professionalsError}
+              professionalId={professionalId}
+              onChangeProfessional={setProfessionalId}
               onChangeDate={(value) => {
                 setDate(value);
                 setTime("");
+                setProfessionalId(null);
                 setFormError(null);
               }}
               onChangeTime={(value) => {
                 setTime(value);
+                setProfessionalId(null);
                 setFormError(null);
               }}
               onRetry={() => setAvailabilityRefreshKey((key) => key + 1)}
@@ -1038,6 +1102,11 @@ function ScheduleStep({
   availability,
   loading,
   error,
+  professionals,
+  professionalsLoading,
+  professionalsError,
+  professionalId,
+  onChangeProfessional,
   onChangeDate,
   onChangeTime,
   onRetry,
@@ -1048,6 +1117,11 @@ function ScheduleStep({
   availability: DayAvailability | null;
   loading: boolean;
   error: string | null;
+  professionals: PublicProfessional[];
+  professionalsLoading: boolean;
+  professionalsError: string | null;
+  professionalId: number | null;
+  onChangeProfessional: (value: number | null) => void;
   onChangeDate: (value: string) => void;
   onChangeTime: (value: string) => void;
   onRetry: () => void;
@@ -1135,6 +1209,95 @@ function ScheduleStep({
             selectedTime={time}
             onSelect={onChangeTime}
           />
+
+          {time ? (
+            <div className="rounded-2xl border border-wellness-border bg-wellness-card/40 p-4">
+              <div className="mb-3 flex items-center gap-2">
+                <UserRound className="h-4 w-4 text-[#00C48C]" aria-hidden="true" />
+                <h4 className="text-sm font-semibold text-white">
+                  Especialista / Responsable de atención
+                </h4>
+              </div>
+              {professionalsLoading ? (
+                <div className="flex items-center gap-2 text-sm text-slate-400">
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Buscando profesionales disponibles...
+                </div>
+              ) : professionalsError ? (
+                <p className="text-sm text-amber-300">{professionalsError}</p>
+              ) : (
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    onClick={() => onChangeProfessional(null)}
+                    aria-pressed={professionalId === null}
+                    className={`flex items-center gap-3 rounded-xl border px-3 py-3 text-left transition-all ${
+                      professionalId === null
+                        ? "border-[#00C48C] bg-[#00C48C]/15 text-white"
+                        : "border-wellness-border bg-wellness-darkBg text-slate-200 hover:border-emerald-500/50"
+                    }`}
+                  >
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-300">
+                      <Users className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold">
+                        Cualquier especialista disponible
+                      </span>
+                      <span className="block text-xs text-slate-400">
+                        Te asignaremos la profesional libre en ese horario
+                      </span>
+                    </span>
+                  </button>
+                  {professionals.map((professional) => {
+                    const selected = professionalId === professional.id;
+                    return (
+                      <button
+                        key={professional.id}
+                        type="button"
+                        onClick={() => onChangeProfessional(professional.id)}
+                        aria-pressed={selected}
+                        className={`flex items-center gap-3 rounded-xl border px-3 py-3 text-left transition-all ${
+                          selected
+                            ? "border-[#00C48C] bg-[#00C48C]/15 text-white"
+                            : "border-wellness-border bg-wellness-darkBg text-slate-200 hover:border-emerald-500/50"
+                        }`}
+                      >
+                        {professional.photo_url ? (
+                          // eslint-disable-next-line @next/next/no-img-element -- foto remota del backend
+                          <img
+                            src={professional.photo_url}
+                            alt={professional.full_name}
+                            className="h-9 w-9 rounded-full object-cover"
+                          />
+                        ) : (
+                          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500/15 text-sm font-bold text-emerald-300">
+                            {professional.full_name.slice(0, 1).toUpperCase()}
+                          </span>
+                        )}
+                        <span className="min-w-0">
+                          <span className="block truncate text-sm font-semibold">
+                            {professional.full_name}
+                          </span>
+                          <span className="block truncate text-xs text-slate-400">
+                            {professional.specialty_display}
+                          </span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+              {!professionalsLoading &&
+              !professionalsError &&
+              professionals.length === 0 ? (
+                <p className="rounded-lg border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+                  No hay una profesional disponible para este horario. Prueba
+                  otro turno o elige &quot;Cualquier especialista disponible&quot;.
+                </p>
+              ) : null}
+            </div>
+          ) : null}
 
           {availability.morning.length === 0 &&
           availability.afternoon.length === 0 ? (

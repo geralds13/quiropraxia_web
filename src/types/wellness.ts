@@ -16,6 +16,25 @@ export interface PublicService {
   is_visible_on_web: boolean;
 }
 
+/** Profesional / responsable de atención mostrado en la web pública. */
+export interface PublicProfessional {
+  id: number;
+  full_name: string;
+  specialty: string;
+  specialty_display: string;
+  role: "chiropractor" | "massage-therapist" | "integral";
+  photo_url: string | null;
+}
+
+export interface PublicProfessionalsResponse {
+  company_id: number;
+  service_id: number | null;
+  date: string | null;
+  time: string | null;
+  allow_any: boolean;
+  professionals: PublicProfessional[];
+}
+
 export interface PublicPackage {
   id: number;
   name: string;
@@ -32,9 +51,12 @@ export interface PublicPackage {
 export interface WellnessContact {
   phone: string;
   phoneDisplay: string;
+  phoneLocal: string;
   whatsapp: string;
   email: string;
   address: string;
+  addressShort: string;
+  addressReference: string;
   hours: { days: string; time: string }[];
 }
 
@@ -120,6 +142,8 @@ export interface BookingInput {
   phone: string;
   date: string;
   time: string;
+  /** Profesional / responsable elegido en la web; null = cualquiera. */
+  professional_id?: number | null;
   notes?: string;
   email?: string;
   alert_level?: WellnessAlertLevel;
@@ -142,4 +166,6 @@ export interface BookingResult {
   booking_type?: BookingType;
   payment_status?: string;
   operation_number?: string;
+  requested_therapist_id?: number | null;
+  requested_therapist_name?: string | null;
 }

@@ -8,6 +8,8 @@ import type {
   OperatingSchedule,
   PublicPackage,
   PublicPaymentInfo,
+  PublicProfessional,
+  PublicProfessionalsResponse,
   PublicService,
   ScheduleShift,
   WellnessPaymentMethod,
@@ -195,6 +197,60 @@ export async function getAvailability(
 }
 
 /**
+ * Profesionales / responsables disponibles para la fecha, hora y servicio
+ * elegidos (selector único de la web pública).
+ * GET /api/wellness/public/professionals/
+ */
+export async function getPublicProfessionals(params: {
+  serviceId?: number | null;
+  packageId?: number | null;
+  date?: string;
+  time?: string;
+}): Promise<PublicProfessionalsResponse> {
+  const query: Record<string, string | number> = {
+    company_slug: COMPANY_SLUG,
+  };
+  if (params.serviceId) query.service_id = params.serviceId;
+  if (params.packageId) query.package_id = params.packageId;
+  if (params.date) query.date = params.date;
+  if (params.time) query.time = params.time;
+  const { data } = await api.get<unknown>(
+    "/wellness/public/professionals/",
+    { params: query },
+  );
+  const payload = unwrapData(data);
+  const value = isRecord(payload) ? payload : {};
+  const professionals = Array.isArray(value.professionals)
+    ? value.professionals
+        .map((entry): PublicProfessional | null => {
+          if (!isRecord(entry)) return null;
+          const role = asString(entry.role);
+          return {
+            id: Number(entry.id) || 0,
+            full_name: asString(entry.full_name),
+            specialty: asString(entry.specialty),
+            specialty_display: asString(entry.specialty_display),
+            role:
+              role === "chiropractor" || role === "massage-therapist"
+                ? role
+                : "integral",
+            photo_url: entry.photo_url == null ? null : asString(entry.photo_url),
+          };
+        })
+        .filter((entry): entry is PublicProfessional => entry !== null)
+    : [];
+  return {
+    company_id: Number(value.company_id) || 0,
+    service_id:
+      value.service_id == null ? null : Number(value.service_id) || null,
+    date: value.date == null ? null : asString(value.date),
+    time: value.time == null ? null : asString(value.time),
+    allow_any: value.allow_any !== false,
+    professionals,
+  };
+}
+
+/**
  * Catálogo público de servicios de la empresa (sin autenticación).
  * GET /api/wellness/public/services/?company_slug=<slug>
  */
@@ -326,6 +382,7 @@ export async function createWebBooking(
       email: input.email ?? "",
       date: input.date,
       time: input.time,
+      professional_id: input.professional_id ?? "",
       notes: input.notes ?? "",
       alert_level: input.alert_level,
       medical_alerts: input.medical_alerts ?? "",
@@ -354,6 +411,14 @@ export async function createWebBooking(
           : input.booking_type,
       payment_status: asString(value.payment_status, "SIN_PAGO"),
       operation_number: asString(value.operation_number),
+      requested_therapist_id:
+        value.requested_therapist_id == null
+          ? null
+          : Number(value.requested_therapist_id) || null,
+      requested_therapist_name:
+        value.requested_therapist_name == null
+          ? null
+          : asString(value.requested_therapist_name),
     };
   } catch (error) {
     const response = isRecord(error) && "response" in error ? error.response : null;
