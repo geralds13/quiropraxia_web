@@ -1,8 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
+  Flower2,
+  HeartHandshake,
   HeartPulse,
   ShieldCheck,
   Sparkles,
@@ -24,84 +27,115 @@ export default function HeroSection() {
 
   return (
     <section id="inicio" className="relative overflow-hidden">
-      {/* Resplandores decorativos */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-wellness-500/20 blur-3xl"
+        className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-rose-soft/70 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-1/4 h-80 w-80 rounded-full bg-wellness-accent/20 blur-3xl"
+        className="pointer-events-none absolute -right-24 top-1/4 h-80 w-80 rounded-full bg-sand/90 blur-3xl"
       />
 
       <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-        <div className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-gradient-to-b from-wellness-card to-wellness-darkBg px-5 py-8 shadow-2xl shadow-black/40 sm:px-9 sm:py-11 lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:rounded-[2rem] lg:px-12 lg:py-14 xl:px-16">
-          {/* Brillo interno sutil */}
+        <div className="relative overflow-hidden rounded-[2rem] border border-sand bg-gradient-to-br from-white via-cream to-rose-soft/50 px-5 py-9 shadow-xl shadow-[#b08d79]/10 sm:px-9 sm:py-12 lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:px-12 lg:py-14 xl:px-16">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 left-1/2 h-48 w-72 -translate-x-1/2 rounded-full bg-wellness-500/10 blur-3xl"
+            className="pointer-events-none absolute -top-24 left-1/3 h-56 w-72 -translate-x-1/2 rounded-full bg-rose/10 blur-3xl"
           />
 
           <Reveal className="relative flex flex-col items-center text-center lg:items-start lg:text-left">
-            <span className="w-full rounded-full border border-wellness-500/30 bg-wellness-500/10 px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-wellness-400 sm:text-xs lg:w-auto lg:px-5">
-              Quiropraxia Bienestar
+            <span className="w-full rounded-full border border-rose/30 bg-white/70 px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-rose-deep sm:text-xs lg:w-auto lg:px-5">
+              Tu bienestar empieza aquí
             </span>
 
-            <h1 className="mt-6 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:mt-7 lg:text-5xl xl:text-6xl">
-              Alivio del dolor,{" "}
-              <span className="bg-gradient-to-r from-wellness-400 via-wellness-primary to-wellness-accent bg-clip-text text-transparent">
-                equilibrio corporal y cuidado integral de la mujer.
+            <h1 className="mt-6 font-display text-4xl font-medium leading-[1.08] tracking-tight text-cocoa sm:text-5xl lg:mt-7 lg:text-6xl xl:text-[4.2rem]">
+              Cuida tu cuerpo,{" "}
+              <span className="italic text-rose-deep">
+                honra tu bienestar.
               </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Cuidados de tu salud y bienestar con terapias quiroprácticas,
-              masajes especializados y atención personalizada. Además,
-              acompañamos a la mujer en cada etapa de su vida, con cuidados
-              especiales durante el embarazo y el posparto.
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-warm-gray sm:text-lg">
+              Terapias quiroprácticas, masajes especializados y rituales de
+              bienestar pensados para la mujer. Te acompañamos con calidez en
+              cada etapa: alivio del dolor, equilibrio corporal y cuidado
+              integral durante el embarazo y el posparto.
             </p>
 
             <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row sm:justify-center lg:w-auto lg:justify-start">
               <button
                 type="button"
                 onClick={() => openBookingModal()}
-                className="btn-glow animate-glow-pulse inline-flex h-13 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-wellness-primary to-wellness-accent px-7 text-base font-semibold text-white active:scale-[0.98] sm:w-auto"
+                className="btn-glow animate-glow-pulse inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-rose-deep px-7 text-base font-semibold text-white transition-colors hover:bg-rose active:scale-[0.98] sm:w-auto"
               >
                 Agendar mi cita
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </button>
-              <a
-                href="#servicios"
-                className="hidden h-13 items-center justify-center rounded-xl border border-wellness-border bg-wellness-card/60 px-7 text-base font-semibold text-slate-200 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-wellness-500/50 hover:text-white active:scale-[0.98] lg:inline-flex"
+              <Link
+                href="/#servicios"
+                className="hidden h-13 items-center justify-center rounded-full border border-taupe/30 bg-white/70 px-7 text-base font-semibold text-taupe-deep backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-taupe/60 hover:text-cocoa active:scale-[0.98] lg:inline-flex"
               >
                 Explorar servicios
-              </a>
+              </Link>
+            </div>
+
+            <div className="mt-8 flex flex-wrap justify-center gap-2 lg:justify-start">
+              {TRUST.map(({ icon: Icon, label }) => (
+                <span
+                  key={label}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-sand bg-white/70 px-3 py-1.5 text-[11px] font-medium text-warm-gray"
+                >
+                  <Icon
+                    className="h-3.5 w-3.5 text-taupe"
+                    aria-hidden="true"
+                  />
+                  {label}
+                </span>
+              ))}
             </div>
           </Reveal>
 
-          {/* Panel de apoyo: solo desktop */}
+          {/* Panel editorial de apoyo: solo desktop */}
           <Reveal delay={150} direction="left" className="hidden lg:block">
-            <div className="glass-card rounded-3xl border border-white/10 p-7">
-              <div className="flex items-center gap-4">
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-wellness-500 to-wellness-accent text-white shadow-lg shadow-wellness-500/25">
-                  <HeartPulse className="h-7 w-7" aria-hidden="true" />
+            <div className="relative overflow-hidden rounded-[1.75rem] border border-white/80 bg-white/80 p-7 shadow-lg shadow-[#b08d79]/10 backdrop-blur">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-rose/15 blur-2xl"
+              />
+
+              <div className="relative flex items-center gap-4">
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-rose-soft text-rose-deep">
+                  <HeartPulse className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-lg font-bold text-white">{BRAND.name}</p>
-                  <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-wellness-400">
+                  <p className="font-display text-xl font-semibold text-cocoa">
+                    {BRAND.name}
+                  </p>
+                  <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-taupe">
                     {BRAND.tagline}
                   </p>
                 </div>
               </div>
 
-              <ul className="mt-6 space-y-3">
+              <div className="mt-6 flex items-center gap-3 rounded-2xl border border-sand bg-cream/70 px-4 py-3">
+                <Flower2
+                  className="h-5 w-5 shrink-0 text-rose-deep"
+                  aria-hidden="true"
+                />
+                <p className="text-sm font-medium leading-snug text-warm-gray">
+                  Un espacio sereno para escuchar tu cuerpo y volver a tu
+                  equilibrio.
+                </p>
+              </div>
+
+              <ul className="mt-5 space-y-2.5">
                 {SPECIALTIES.map((specialty) => (
                   <li
                     key={specialty}
-                    className="flex items-center gap-3 rounded-xl border border-wellness-border bg-wellness-darkBg/40 px-4 py-3 text-sm font-medium text-slate-200"
+                    className="flex items-center gap-3 rounded-xl border border-sand bg-white px-4 py-3 text-sm font-medium text-warm-gray"
                   >
                     <CheckCircle2
-                      className="h-4 w-4 shrink-0 text-wellness-400"
+                      className="h-4 w-4 shrink-0 text-rose-deep"
                       aria-hidden="true"
                     />
                     {specialty}
@@ -109,19 +143,14 @@ export default function HeroSection() {
                 ))}
               </ul>
 
-              <div className="mt-6 flex flex-wrap gap-2 border-t border-wellness-border pt-5">
-                {TRUST.map(({ icon: Icon, label }) => (
-                  <span
-                    key={label}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-wellness-border bg-white/5 px-3 py-1.5 text-[11px] font-medium text-slate-300"
-                  >
-                    <Icon
-                      className="h-3.5 w-3.5 text-wellness-400"
-                      aria-hidden="true"
-                    />
-                    {label}
-                  </span>
-                ))}
+              <div className="mt-5 flex items-center gap-3 rounded-2xl bg-taupe-deep px-4 py-3.5 text-white">
+                <HeartHandshake
+                  className="h-5 w-5 shrink-0"
+                  aria-hidden="true"
+                />
+                <p className="text-sm font-medium leading-snug">
+                  Cuidado especial en el embarazo y el posparto.
+                </p>
               </div>
             </div>
           </Reveal>

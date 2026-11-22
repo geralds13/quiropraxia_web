@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight, Leaf } from "lucide-react";
 
 import { Reveal } from "@/components/Reveal";
@@ -33,14 +34,13 @@ function MotherIcon({ className }: { className?: string }) {
 export default function AboutSection() {
   return (
     <section id="nosotros" className="relative overflow-hidden py-20">
-      {/* Resplandores decorativos */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-wellness-500/10 blur-3xl"
+        className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-rose-soft/50 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-wellness-accent/10 blur-3xl"
+        className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-sand/70 blur-3xl"
       />
 
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -48,26 +48,24 @@ export default function AboutSection() {
           {/* Columna de introducción */}
           <div>
             <Reveal direction="up">
-              <span className="inline-flex items-center rounded-full border border-wellness-500/40 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.22em] text-wellness-400">
+              <span className="inline-flex items-center rounded-full border border-rose/30 bg-white/70 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.22em] text-rose-deep">
                 Sobre nosotros
               </span>
 
-              <h2 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+              <h2 className="mt-5 font-display text-3xl font-medium leading-tight tracking-tight text-cocoa sm:text-4xl lg:text-5xl">
                 Tu cuerpo merece un abordaje que{" "}
-                <span className="bg-gradient-to-r from-wellness-400 to-wellness-accent bg-clip-text text-transparent">
-                  lo escuche
-                </span>
+                <span className="italic text-rose-deep">lo escuche</span>
               </h2>
               <span
                 aria-hidden="true"
-                className="mt-5 block h-1.5 w-16 rounded-full bg-gradient-to-r from-wellness-primary to-wellness-accent"
+                className="mt-5 block h-1 w-16 rounded-full bg-rose"
               />
             </Reveal>
 
             <Reveal delay={90}>
-              <p className="mt-6 text-base leading-relaxed text-slate-300 sm:text-lg">
+              <p className="mt-6 text-base leading-relaxed text-warm-gray sm:text-lg">
                 En{" "}
-                <strong className="font-semibold text-white">
+                <strong className="font-semibold text-cocoa">
                   Quiropraxia Bienestar
                 </strong>{" "}
                 creemos que el dolor no solo debe aliviarse, sino que también
@@ -77,7 +75,7 @@ export default function AboutSection() {
                 favorecer el equilibrio y bienestar de tu cuerpo mediante una
                 atención personalizada.
               </p>
-              <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
+              <p className="mt-4 text-base leading-relaxed text-warm-gray sm:text-lg">
                 Cada plan se construye a partir de una evaluación inicial,
                 combinando técnicas quiroprácticas, terapia manual y orientación
                 para que aprendas a cuidar tu cuerpo en el día a día.
@@ -88,25 +86,25 @@ export default function AboutSection() {
           {/* Columna de cuidado integral */}
           <div>
             <Reveal delay={180}>
-              <div className="relative overflow-hidden rounded-2xl border border-wellness-500/40 bg-gradient-to-r from-wellness-card via-[#0e2b2a] to-wellness-600/25 p-5 shadow-lg shadow-wellness-500/5 sm:p-6">
+              <div className="relative overflow-hidden rounded-3xl border border-rose/30 bg-gradient-to-br from-rose-soft via-white to-sand p-5 shadow-lg shadow-[#b08d79]/10 sm:p-6">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -left-10 top-1/2 h-32 w-32 -translate-y-1/2 rounded-full bg-wellness-500/10 blur-2xl"
+                  className="pointer-events-none absolute -left-10 top-1/2 h-32 w-32 -translate-y-1/2 rounded-full bg-rose/15 blur-2xl"
                 />
                 <Leaf
                   aria-hidden="true"
-                  className="absolute right-4 top-3 h-8 w-8 -rotate-12 text-wellness-400/80"
+                  className="absolute right-4 top-3 h-8 w-8 -rotate-12 text-rose/70"
                 />
 
                 <div className="relative flex items-center gap-4 pr-6 sm:gap-6 sm:pr-10">
-                  <MotherIcon className="h-16 w-16 shrink-0 text-wellness-300 sm:h-20 sm:w-20" />
+                  <MotherIcon className="h-16 w-16 shrink-0 text-rose-deep sm:h-20 sm:w-20" />
                   <span
                     aria-hidden="true"
-                    className="h-16 w-px shrink-0 bg-wellness-400/50 sm:h-20"
+                    className="h-16 w-px shrink-0 bg-rose/40 sm:h-20"
                   />
-                  <p className="text-lg font-semibold leading-snug text-white sm:text-xl">
+                  <p className="text-lg font-semibold leading-snug text-cocoa sm:text-xl">
                     Un espacio para todos, con un cuidado especial{" "}
-                    <span className="bg-gradient-to-r from-wellness-400 to-wellness-accent bg-clip-text text-transparent">
+                    <span className="italic text-rose-deep">
                       para la mujer.
                     </span>
                   </p>
@@ -115,7 +113,7 @@ export default function AboutSection() {
             </Reveal>
 
             <Reveal delay={240}>
-              <p className="mt-6 text-base leading-relaxed text-slate-300 sm:text-lg">
+              <p className="mt-6 text-base leading-relaxed text-warm-gray sm:text-lg">
                 Acompañamos a la mujer en las diferentes etapas de su vida,
                 brindando atención corporal adaptada durante el embarazo y el
                 posparto, drenaje linfático, masajes especializados y cuidados
@@ -127,26 +125,26 @@ export default function AboutSection() {
               <div className="mt-7 flex items-center gap-4 sm:gap-5">
                 <Leaf
                   aria-hidden="true"
-                  className="h-7 w-7 shrink-0 -rotate-12 text-wellness-400 sm:h-8 sm:w-8"
+                  className="h-7 w-7 shrink-0 -rotate-12 text-taupe sm:h-8 sm:w-8"
                 />
                 <span
                   aria-hidden="true"
-                  className="h-12 w-px shrink-0 bg-wellness-400/50"
+                  className="h-12 w-px shrink-0 bg-taupe/30"
                 />
-                <p className="text-base font-medium italic leading-relaxed text-white sm:text-lg">
+                <p className="text-base font-medium italic leading-relaxed text-taupe-deep sm:text-lg">
                   Porque cada cuerpo tiene una historia y merece ser cuidado.
                 </p>
               </div>
             </Reveal>
 
             <Reveal delay={360}>
-              <a
-                href="#servicios"
-                className="btn-glow mt-8 inline-flex h-13 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-wellness-primary to-wellness-accent px-6 text-base font-semibold text-white active:scale-[0.98] sm:text-lg"
+              <Link
+                href="/#servicios"
+                className="btn-glow mt-8 inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-rose-deep px-6 text-base font-semibold text-white transition-colors hover:bg-rose active:scale-[0.98] sm:text-lg"
               >
                 Conoce nuestros servicios
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </a>
+              </Link>
             </Reveal>
           </div>
         </div>

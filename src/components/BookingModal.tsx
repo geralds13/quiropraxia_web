@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -69,16 +69,16 @@ const ALERT_OPTIONS: {
     emoji: "🟢",
     title: "Sin riesgo",
     hint: "Me siento bien, busco mantenimiento / relajación",
-    active: "border-emerald-500/60 bg-emerald-500/10",
-    dot: "bg-emerald-400",
+    active: "border-emerald-500/50 bg-emerald-50",
+    dot: "bg-emerald-500",
   },
   {
     value: "YELLOW",
     emoji: "🟡",
     title: "Precaución",
     hint: "Tengo dolor moderado o molestia recurrente",
-    active: "border-amber-500/60 bg-amber-500/10",
-    dot: "bg-amber-400",
+    active: "border-[#d8b26a]/60 bg-[#fbf3e3]",
+    dot: "bg-[#d8a84e]",
   },
   {
     value: "RED",
@@ -539,7 +539,7 @@ export default function BookingModal({
         type="button"
         aria-label="Cerrar"
         onClick={requestClose}
-        className={`absolute inset-0 cursor-default bg-black/75 backdrop-blur-md ${
+        className={`absolute inset-0 cursor-default bg-[#3d3430]/35 backdrop-blur-sm ${
           closing ? "animate-overlay-out" : "animate-overlay-in"
         }`}
       />
@@ -547,21 +547,21 @@ export default function BookingModal({
         role="dialog"
         aria-modal="true"
         aria-label="Reservar cita"
-        className={`glass-panel relative z-10 flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-emerald-500/20 shadow-2xl shadow-emerald-950/40 ${
+        className={`glass-panel relative z-10 flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-rose/20 shadow-2xl shadow-rose-soft/80 ${
           closing ? "animate-panel-out" : "animate-panel-in"
         }`}
       >
-        <header className="relative shrink-0 border-b border-white/5 px-5 py-4 sm:px-7 sm:py-5">
+        <header className="relative shrink-0 border-b border-sand px-5 py-4 sm:px-7 sm:py-5">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-emerald-500/10 blur-3xl"
+            className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-rose/10 blur-3xl"
           />
           <div className="relative flex items-start justify-between gap-4">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#00C48C]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#C98A8A]">
                 Reserva online
               </p>
-              <h3 className="mt-1 text-xl font-bold text-white sm:text-2xl">
+              <h3 className="mt-1 text-xl font-bold text-cocoa sm:text-2xl">
                 {isPackage && selectedPackage
                   ? `Reserva tu Paquete: ${selectedPackage.name}`
                   : "Agenda tu cita"}
@@ -571,7 +571,7 @@ export default function BookingModal({
               type="button"
               onClick={requestClose}
               aria-label="Cerrar"
-              className="rounded-lg p-1.5 text-slate-400 transition-all hover:bg-white/5 hover:text-white active:scale-90"
+              className="rounded-lg p-1.5 text-warm-muted transition-all hover:bg-sand/60 hover:text-cocoa active:scale-90"
             >
               <X className="h-5 w-5" />
             </button>
@@ -589,11 +589,11 @@ export default function BookingModal({
 
         <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-7">
           {selectionUnavailable ? (
-            <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-6 text-center">
-              <p className="text-sm font-semibold text-amber-200">
+            <div className="rounded-2xl border border-[#d8b26a]/40 bg-[#fbf3e3] p-6 text-center">
+              <p className="text-sm font-semibold text-[#8a6a2f]">
                 Este paquete ya no está disponible
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-amber-200/80">
+              <p className="mt-1 text-xs leading-relaxed text-[#9a7a3f]">
                 El paquete seleccionado fue ocultado de la web de reservas.
                 Elige otro paquete desde la página o escríbenos por WhatsApp.
               </p>
@@ -601,7 +601,7 @@ export default function BookingModal({
           ) : (
           <div key={step} className="animate-step-in">
             {isPackage && selectedPackage && step < 5 ? (
-            <div className="mb-4 rounded-2xl border border-emerald-500/20 bg-emerald-950/20 p-4">
+            <div className="mb-4 rounded-2xl border border-rose/20 bg-rose-soft/50 p-4">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-wellness-primary to-wellness-accent px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -611,13 +611,13 @@ export default function BookingModal({
                   {formatSoles(selectedPackage.price)}
                 </span>
                 {selectedPackage.validity_days > 0 ? (
-                  <span className="inline-flex items-center rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-slate-300">
+                  <span className="inline-flex items-center rounded-full bg-sand/60 px-3 py-1 text-xs font-medium text-warm-gray">
                     Válido {selectedPackage.validity_days} días
                   </span>
                 ) : null}
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-slate-300">
-                Vas a agendar la <strong className="text-white">primera sesión</strong>{" "}
+              <p className="mt-2 text-xs leading-relaxed text-warm-gray">
+                Vas a agendar la <strong className="text-cocoa">primera sesión</strong>{" "}
                 de tu paquete. Las siguientes sesiones las coordinarás con nuestro
                 equipo.
               </p>
@@ -722,20 +722,20 @@ export default function BookingModal({
           )}
 
           {formError ? (
-            <p className="mt-4 animate-step-in rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">
+            <p className="mt-4 animate-step-in rounded-lg border border-rose/40 bg-rose-soft/60 px-3 py-2 text-sm text-[#a24b4b]">
               {formError}
             </p>
           ) : null}
         </div>
 
-        <footer className="shrink-0 border-t border-white/5 px-5 py-4 sm:px-7">
+        <footer className="shrink-0 border-t border-sand px-5 py-4 sm:px-7">
           {step < 5 && !selectionUnavailable ? (
             <div className="flex items-center gap-3">
               {step > (isPackage ? 2 : 1) ? (
                 <button
                   type="button"
                   onClick={() => goToStep(step - 1)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-wellness-border px-4 py-3 text-sm font-semibold text-slate-200 transition-all hover:border-emerald-500/50 hover:text-white active:scale-[0.98]"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-wellness-border px-4 py-3 text-sm font-semibold text-cocoa transition-all hover:border-rose/50 hover:text-cocoa active:scale-[0.98]"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   Atrás
@@ -745,7 +745,7 @@ export default function BookingModal({
                 type="button"
                 onClick={goNext}
                 disabled={submitting || (step === 2 && !time)}
-                className="btn-glow inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-wellness-primary to-wellness-accent px-4 py-3 text-sm font-semibold text-white active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none"
+                className="btn-glow inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-rose-deep px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-rose active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none"
               >
                 {submitting ? (
                   <>
@@ -764,23 +764,23 @@ export default function BookingModal({
             <button
               type="button"
               onClick={requestClose}
-              className="btn-glow w-full rounded-xl bg-gradient-to-r from-wellness-primary to-wellness-accent px-4 py-3 text-sm font-semibold text-white active:scale-[0.98]"
+              className="btn-glow w-full rounded-full bg-rose-deep px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-rose active:scale-[0.98]"
             >
               Entendido
             </button>
           )}
           {step < 5 && isPackage && selectedPackage ? (
-            <p className="mt-3 truncate text-center text-xs text-slate-500">
+            <p className="mt-3 truncate text-center text-xs text-warm-muted">
               Paquete seleccionado:{" "}
-              <span className="font-semibold text-slate-300">
+              <span className="font-semibold text-warm-gray">
                 {selectedPackage.name}
               </span>{" "}
               · {selectedPackage.total_sessions} sesiones
             </p>
           ) : step < 5 && selectedService ? (
-            <p className="mt-3 truncate text-center text-xs text-slate-500">
+            <p className="mt-3 truncate text-center text-xs text-warm-muted">
               Servicio seleccionado:{" "}
-              <span className="font-semibold text-slate-300">
+              <span className="font-semibold text-warm-gray">
                 {selectedService.name}
               </span>
             </p>
@@ -822,21 +822,21 @@ function Stepper({
               aria-current={active ? "step" : undefined}
               className={`inline-flex items-center gap-2 rounded-full px-2 py-1.5 text-xs font-semibold transition-all active:scale-[0.96] ${
                 active
-                  ? "bg-emerald-500/15 text-white"
+                  ? "bg-rose-soft text-cocoa"
                   : done
-                    ? "text-[#00C48C]"
+                    ? "text-[#C98A8A]"
                     : reachable
-                      ? "text-slate-300 hover:bg-white/5"
-                      : "cursor-not-allowed text-slate-600"
+                      ? "text-warm-gray hover:bg-sand/60"
+                      : "cursor-not-allowed text-[#b5aca5]"
               }`}
             >
               <span
                 className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border text-[11px] transition-colors ${
                   active
-                    ? "border-[#00C48C] bg-[#00C48C] text-[#04140e]"
+                    ? "border-[#C98A8A] bg-rose-deep text-white"
                     : done
-                      ? "border-[#00C48C] text-[#00C48C]"
-                      : "border-white/15"
+                      ? "border-[#C98A8A] text-[#C98A8A]"
+                      : "border-sand-deep"
                 }`}
               >
                 {done ? (
@@ -850,7 +850,7 @@ function Stepper({
             {index < definitions.length - 1 ? (
               <span
                 className={`h-px flex-1 ${
-                  current > definition.id ? "bg-[#00C48C]/50" : "bg-white/10"
+                  current > definition.id ? "bg-[#C98A8A]/50" : "bg-sand-deep"
                 }`}
               />
             ) : null}
@@ -863,7 +863,7 @@ function Stepper({
 
 function StepTitle({ icon, title }: { icon: React.ReactNode; title: string }) {
   return (
-    <p className="flex items-center gap-2 text-sm font-semibold text-white">
+    <p className="flex items-center gap-2 text-sm font-semibold text-cocoa">
       {icon}
       {title}
     </p>
@@ -914,7 +914,7 @@ function ServiceStep({
 
   if (services === null && !error) {
     return (
-      <div className="flex items-center justify-center gap-2 py-16 text-sm text-slate-300">
+      <div className="flex items-center justify-center gap-2 py-16 text-sm text-warm-gray">
         <Loader2 className="h-4 w-4 animate-spin" />
         Cargando servicios...
       </div>
@@ -924,11 +924,11 @@ function ServiceStep({
   if (error) {
     return (
       <div className="rounded-2xl border border-wellness-border bg-wellness-card/60 p-6 text-center">
-        <p className="text-sm text-slate-300">{error}</p>
+        <p className="text-sm text-warm-gray">{error}</p>
         <button
           type="button"
           onClick={onRetry}
-          className="mt-3 rounded-lg bg-emerald-500/15 px-4 py-2 text-sm font-semibold text-emerald-300"
+          className="mt-3 rounded-lg bg-rose-soft px-4 py-2 text-sm font-semibold text-rose-deep"
         >
           Reintentar
         </button>
@@ -938,7 +938,7 @@ function ServiceStep({
 
   if (!services || services.length === 0) {
     return (
-      <p className="py-10 text-center text-sm text-slate-400">
+      <p className="py-10 text-center text-sm text-warm-muted">
         Aún no hay servicios publicados. Escríbenos por WhatsApp.
       </p>
     );
@@ -947,13 +947,13 @@ function ServiceStep({
   return (
     <div className="space-y-4">
       <StepTitle
-        icon={<Sparkles className="h-4 w-4 text-[#00C48C]" />}
+        icon={<Sparkles className="h-4 w-4 text-[#C98A8A]" />}
         title="¿Qué servicio necesitas?"
       />
 
       <div className="relative">
         <Search
-          className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
+          className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-warm-muted"
           aria-hidden="true"
         />
         <input
@@ -961,7 +961,7 @@ function ServiceStep({
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Buscar por nombre o categoría..."
-          className="w-full rounded-xl border border-wellness-border bg-wellness-darkBg py-3 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-[#00C48C]/60 focus:outline-none"
+          className="w-full rounded-xl border border-wellness-border bg-wellness-darkBg py-3 pl-10 pr-4 text-sm text-cocoa placeholder:text-warm-muted focus:border-[#C98A8A]/60 focus:outline-none"
         />
       </div>
 
@@ -995,32 +995,32 @@ function ServiceStep({
                 aria-pressed={active}
                 className={`relative flex flex-col gap-3 rounded-2xl border p-4 text-left transition-all active:scale-[0.99] ${
                   active
-                    ? "border-[#00C48C]/70 bg-emerald-950/30 ring-2 ring-[#00C48C] shadow-lg shadow-emerald-500/20"
-                    : "border-wellness-border bg-wellness-card/60 hover:border-[#00C48C]/40 hover:bg-emerald-950/10"
+                    ? "border-[#C98A8A]/70 bg-rose-soft/60 ring-2 ring-[#C98A8A] shadow-lg shadow-rose/20"
+                    : "border-wellness-border bg-wellness-card/60 hover:border-[#C98A8A]/40 hover:bg-rose-soft/40"
                 }`}
               >
                 <span
                   aria-hidden="true"
                   className={`absolute right-3 top-3 grid h-6 w-6 place-items-center rounded-full transition-all duration-200 ${
                     active
-                      ? "scale-100 bg-[#00C48C] text-[#04140e]"
-                      : "scale-90 border border-white/15 text-transparent"
+                      ? "scale-100 bg-rose-deep text-white"
+                      : "scale-90 border border-sand-deep text-transparent"
                   }`}
                 >
                   <Check className="h-4 w-4" />
                 </span>
 
-                <span className="pr-8 text-sm font-bold leading-snug text-white">
+                <span className="pr-8 text-sm font-bold leading-snug text-cocoa">
                   {service.name}
                 </span>
 
                 <span className="flex flex-wrap items-center gap-1.5">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white/5 px-2 py-0.5 text-[11px] font-medium text-slate-300">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-sand/60 px-2 py-0.5 text-[11px] font-medium text-warm-gray">
                     <Clock className="h-3 w-3" aria-hidden="true" />
                     {formatDuration(service.duration_minutes)}
                   </span>
                   {service.category_display ? (
-                    <span className="inline-flex rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
+                    <span className="inline-flex rounded-full bg-rose/10 px-2 py-0.5 text-[11px] font-semibold text-rose-deep">
                       {service.category_display}
                     </span>
                   ) : null}
@@ -1028,13 +1028,13 @@ function ServiceStep({
 
                 {Array.isArray(service.includes) &&
                 service.includes.length > 0 ? (
-                  <span className="flex flex-col gap-1 text-[11px] text-slate-300">
+                  <span className="flex flex-col gap-1 text-[11px] text-warm-gray">
                     {service.includes.map((include, index) => (
                       <span
                         key={`${service.id}-inc-${index}`}
                         className="flex items-start gap-1.5"
                       >
-                        <span className="mt-0.5 font-bold text-emerald-400">
+                        <span className="mt-0.5 font-bold text-rose-deep">
                           •
                         </span>
                         <span>{include}</span>
@@ -1045,7 +1045,7 @@ function ServiceStep({
 
                 {service.protocol_notes &&
                 service.protocol_notes.trim() !== "" ? (
-                  <span className="flex items-start gap-2 rounded-lg border border-emerald-800/50 bg-emerald-950/40 p-2.5 text-[11px] text-emerald-300">
+                  <span className="flex items-start gap-2 rounded-lg border border-taupe/25 bg-rose-soft/80 p-2.5 text-[11px] text-rose-deep">
                     <span aria-hidden="true" className="text-sm">
                       ℹ️
                     </span>
@@ -1055,7 +1055,7 @@ function ServiceStep({
                   </span>
                 ) : null}
 
-                <span className="mt-auto text-base font-semibold text-[#00C48C]">
+                <span className="mt-auto text-base font-semibold text-[#C98A8A]">
                   {formatSoles(service.price)}
                 </span>
               </button>
@@ -1063,7 +1063,7 @@ function ServiceStep({
           })}
         </div>
       ) : (
-        <p className="rounded-xl border border-wellness-border bg-wellness-card/60 px-4 py-8 text-center text-sm text-slate-400">
+        <p className="rounded-xl border border-wellness-border bg-wellness-card/60 px-4 py-8 text-center text-sm text-warm-muted">
           No encontramos servicios para tu búsqueda.
         </p>
       )}
@@ -1086,8 +1086,8 @@ function CategoryChip({
       onClick={onClick}
       className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-all active:scale-[0.96] ${
         active
-          ? "border-[#00C48C]/60 bg-[#00C48C]/15 text-white shadow-sm shadow-emerald-500/20"
-          : "border-wellness-border bg-wellness-card/60 text-slate-300 hover:border-[#00C48C]/40 hover:text-white"
+          ? "border-[#C98A8A]/60 bg-[#C98A8A]/15 text-cocoa shadow-sm shadow-rose/20"
+          : "border-wellness-border bg-wellness-card/60 text-warm-gray hover:border-[#C98A8A]/40 hover:text-cocoa"
       }`}
     >
       {label}
@@ -1127,18 +1127,18 @@ function ScheduleStep({
   onRetry: () => void;
 }) {
   const inputClass =
-    "w-full rounded-xl border border-wellness-border bg-wellness-darkBg px-3.5 py-3 text-sm text-white focus:border-[#00C48C]/60 focus:outline-none";
+    "w-full rounded-xl border border-wellness-border bg-wellness-darkBg px-3.5 py-3 text-sm text-cocoa focus:border-[#C98A8A]/60 focus:outline-none";
 
   return (
     <div className="space-y-4">
       <StepTitle
-        icon={<CalendarClock className="h-4 w-4 text-[#00C48C]" />}
+        icon={<CalendarClock className="h-4 w-4 text-[#C98A8A]" />}
         title={title}
       />
       <div className="max-w-xs">
         <label
           htmlFor="bk-date"
-          className="mb-1.5 block text-xs font-semibold text-slate-400"
+          className="mb-1.5 block text-xs font-semibold text-warm-muted"
         >
           Fecha preferida
         </label>
@@ -1156,27 +1156,27 @@ function ScheduleStep({
         <AvailabilitySkeleton />
       ) : error ? (
         <div className="rounded-2xl border border-wellness-border bg-wellness-card/60 p-5 text-center">
-          <p className="text-sm text-slate-300">{error}</p>
+          <p className="text-sm text-warm-gray">{error}</p>
           <button
             type="button"
             onClick={onRetry}
-            className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/15 px-4 py-2 text-sm font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/25"
+            className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-rose-soft px-4 py-2 text-sm font-semibold text-rose-deep transition-colors hover:bg-rose/25"
           >
             <RefreshCw className="h-4 w-4" aria-hidden="true" />
             Reintentar
           </button>
         </div>
       ) : availability && availability.is_closed ? (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-left">
+        <div className="flex items-start gap-3 rounded-2xl border border-[#d8b26a]/40 bg-[#fbf3e3] p-4 text-left">
           <CalendarOff
-            className="mt-0.5 h-5 w-5 shrink-0 text-amber-300"
+            className="mt-0.5 h-5 w-5 shrink-0 text-[#a47b33]"
             aria-hidden="true"
           />
           <div>
-            <p className="text-sm font-semibold text-amber-200">
+            <p className="text-sm font-semibold text-[#8a6a2f]">
               El centro no atiende este día
             </p>
-            <p className="mt-0.5 text-xs text-amber-200/80">
+            <p className="mt-0.5 text-xs text-[#9a7a3f]">
               {availability.day_name
                 ? `No hay atención los ${availability.day_name}. Por favor elige otra fecha.`
                 : "Por favor elige otra fecha."}
@@ -1186,10 +1186,10 @@ function ScheduleStep({
       ) : availability && availability.is_past ? (
         <div className="flex items-start gap-3 rounded-2xl border border-wellness-border bg-wellness-card/60 p-4 text-left">
           <Info
-            className="mt-0.5 h-4 w-4 shrink-0 text-[#00C48C]"
+            className="mt-0.5 h-4 w-4 shrink-0 text-[#C98A8A]"
             aria-hidden="true"
           />
-          <p className="text-sm text-slate-300">
+          <p className="text-sm text-warm-gray">
             Esta fecha ya pasó. Elige una fecha a partir de hoy.
           </p>
         </div>
@@ -1213,18 +1213,18 @@ function ScheduleStep({
           {time ? (
             <div className="rounded-2xl border border-wellness-border bg-wellness-card/40 p-4">
               <div className="mb-3 flex items-center gap-2">
-                <UserRound className="h-4 w-4 text-[#00C48C]" aria-hidden="true" />
-                <h4 className="text-sm font-semibold text-white">
+                <UserRound className="h-4 w-4 text-[#C98A8A]" aria-hidden="true" />
+                <h4 className="text-sm font-semibold text-cocoa">
                   Especialista / Responsable de atención
                 </h4>
               </div>
               {professionalsLoading ? (
-                <div className="flex items-center gap-2 text-sm text-slate-400">
+                <div className="flex items-center gap-2 text-sm text-warm-muted">
                   <Loader2 className="h-4 w-4 animate-spin" />
                   Buscando profesionales disponibles...
                 </div>
               ) : professionalsError ? (
-                <p className="text-sm text-amber-300">{professionalsError}</p>
+                <p className="text-sm text-[#a47b33]">{professionalsError}</p>
               ) : (
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <button
@@ -1233,18 +1233,18 @@ function ScheduleStep({
                     aria-pressed={professionalId === null}
                     className={`flex items-center gap-3 rounded-xl border px-3 py-3 text-left transition-all ${
                       professionalId === null
-                        ? "border-[#00C48C] bg-[#00C48C]/15 text-white"
-                        : "border-wellness-border bg-wellness-darkBg text-slate-200 hover:border-emerald-500/50"
+                        ? "border-[#C98A8A] bg-[#C98A8A]/15 text-cocoa"
+                        : "border-wellness-border bg-wellness-darkBg text-cocoa hover:border-rose/50"
                     }`}
                   >
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-300">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-rose-soft text-rose-deep">
                       <Users className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <span className="min-w-0">
                       <span className="block text-sm font-semibold">
                         Cualquier especialista disponible
                       </span>
-                      <span className="block text-xs text-slate-400">
+                      <span className="block text-xs text-warm-muted">
                         Te asignaremos la profesional libre en ese horario
                       </span>
                     </span>
@@ -1259,8 +1259,8 @@ function ScheduleStep({
                         aria-pressed={selected}
                         className={`flex items-center gap-3 rounded-xl border px-3 py-3 text-left transition-all ${
                           selected
-                            ? "border-[#00C48C] bg-[#00C48C]/15 text-white"
-                            : "border-wellness-border bg-wellness-darkBg text-slate-200 hover:border-emerald-500/50"
+                            ? "border-[#C98A8A] bg-[#C98A8A]/15 text-cocoa"
+                            : "border-wellness-border bg-wellness-darkBg text-cocoa hover:border-rose/50"
                         }`}
                       >
                         {professional.photo_url ? (
@@ -1271,7 +1271,7 @@ function ScheduleStep({
                             className="h-9 w-9 rounded-full object-cover"
                           />
                         ) : (
-                          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500/15 text-sm font-bold text-emerald-300">
+                          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-rose-soft text-sm font-bold text-rose-deep">
                             {professional.full_name.slice(0, 1).toUpperCase()}
                           </span>
                         )}
@@ -1279,7 +1279,7 @@ function ScheduleStep({
                           <span className="block truncate text-sm font-semibold">
                             {professional.full_name}
                           </span>
-                          <span className="block truncate text-xs text-slate-400">
+                          <span className="block truncate text-xs text-warm-muted">
                             {professional.specialty_display}
                           </span>
                         </span>
@@ -1291,7 +1291,7 @@ function ScheduleStep({
               {!professionalsLoading &&
               !professionalsError &&
               professionals.length === 0 ? (
-                <p className="rounded-lg border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+                <p className="rounded-lg border border-[#d8b26a]/30 bg-[#fbf3e3] px-3 py-2 text-xs text-[#8a6a2f]">
                   No hay una profesional disponible para este horario. Prueba
                   otro turno o elige &quot;Cualquier especialista disponible&quot;.
                 </p>
@@ -1301,12 +1301,12 @@ function ScheduleStep({
 
           {availability.morning.length === 0 &&
           availability.afternoon.length === 0 ? (
-            <p className="rounded-lg border border-wellness-border bg-wellness-card/60 px-3 py-3 text-center text-sm text-slate-400">
+            <p className="rounded-lg border border-wellness-border bg-wellness-card/60 px-3 py-3 text-center text-sm text-warm-muted">
               No hay horarios disponibles para este día.
             </p>
           ) : null}
 
-          <p className="rounded-lg border border-wellness-border bg-wellness-card/60 px-3 py-2 text-xs text-slate-400">
+          <p className="rounded-lg border border-wellness-border bg-wellness-card/60 px-3 py-2 text-xs text-warm-muted">
             {availability.capacity > 0
               ? `${availability.capacity} camillas disponibles por turno. `
               : ""}
@@ -1340,15 +1340,15 @@ function ShiftPanel({
   return (
     <div className="rounded-2xl border border-wellness-border bg-wellness-card/40 p-4">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-2 text-sm font-semibold text-white">
-          <span className="text-[#00C48C]">{icon}</span>
+        <span className="inline-flex items-center gap-2 text-sm font-semibold text-cocoa">
+          <span className="text-[#C98A8A]">{icon}</span>
           {label}
         </span>
         <span
           className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
             availableCount > 0
-              ? "bg-emerald-500/15 text-emerald-300"
-              : "bg-white/5 text-slate-500"
+              ? "bg-rose-soft text-rose-deep"
+              : "bg-sand/60 text-warm-muted"
           }`}
         >
           <Users className="h-3 w-3" aria-hidden="true" />
@@ -1380,10 +1380,10 @@ function SlotButton({
 }) {
   const disabled = !slot.available;
   const classes = disabled
-    ? "cursor-not-allowed border-white/5 bg-white/[0.02] text-slate-600"
+    ? "cursor-not-allowed border-sand bg-sand/40 text-[#b5aca5]"
     : selected
-      ? "border-[#00C48C] bg-[#00C48C]/20 text-white shadow-lg shadow-emerald-500/20"
-      : "border-emerald-500/40 bg-wellness-darkBg text-slate-100 hover:border-[#00C48C] hover:bg-emerald-500/10";
+      ? "border-[#C98A8A] bg-[#C98A8A]/20 text-cocoa shadow-lg shadow-rose/20"
+      : "border-rose/40 bg-wellness-darkBg text-cocoa hover:border-[#C98A8A] hover:bg-rose/10";
 
   return (
     <button
@@ -1396,15 +1396,15 @@ function SlotButton({
       }
       className={`flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-xl border px-2 py-2.5 text-sm font-semibold transition-all active:scale-[0.97] ${classes}`}
     >
-      <span className={disabled ? "line-through decoration-slate-600" : ""}>
+      <span className={disabled ? "line-through decoration-warm-muted" : ""}>
         {slot.time}
       </span>
       {disabled ? (
-        <span className="text-[10px] font-medium uppercase tracking-wide text-slate-500">
+        <span className="text-[10px] font-medium uppercase tracking-wide text-warm-muted">
           {slot.reason ?? "No disp."}
         </span>
       ) : (
-        <span className="text-[10px] font-medium text-emerald-400/80">
+        <span className="text-[10px] font-medium text-rose/80">
           {slot.slots_left > 1 ? `${slot.slots_left} cupos` : "1 cupo"}
         </span>
       )}
@@ -1415,8 +1415,8 @@ function SlotButton({
 function AvailabilitySkeleton() {
   return (
     <div className="space-y-3" aria-hidden="true">
-      <div className="h-28 animate-pulse rounded-2xl border border-wellness-border bg-white/5" />
-      <div className="h-28 animate-pulse rounded-2xl border border-wellness-border bg-white/5" />
+      <div className="h-28 animate-pulse rounded-2xl border border-wellness-border bg-sand/60" />
+      <div className="h-28 animate-pulse rounded-2xl border border-wellness-border bg-sand/60" />
     </div>
   );
 }
@@ -1459,14 +1459,14 @@ function PatientStep({
   onChangeMedicalAlerts: (value: string) => void;
 }) {
   const inputClass =
-    "w-full rounded-xl border border-wellness-border bg-wellness-darkBg px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#00C48C]/60 focus:outline-none";
-  const labelClass = "mb-1.5 block text-xs font-semibold text-slate-400";
+    "w-full rounded-xl border border-wellness-border bg-wellness-darkBg px-3.5 py-2.5 text-sm text-cocoa placeholder:text-warm-muted focus:border-[#C98A8A]/60 focus:outline-none";
+  const labelClass = "mb-1.5 block text-xs font-semibold text-warm-muted";
 
   return (
     <div className="grid gap-4 md:grid-cols-2">
       <div className="space-y-4">
         <StepTitle
-          icon={<UserRound className="h-4 w-4 text-[#00C48C]" />}
+          icon={<UserRound className="h-4 w-4 text-[#C98A8A]" />}
           title="Tus datos de contacto"
         />
         <div>
@@ -1487,7 +1487,7 @@ function PatientStep({
               onClick={onLookup}
               disabled={dni.length !== 8 || lookingUp}
               aria-label="Consultar RENIEC"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-wellness-border bg-wellness-darkBg px-3.5 text-sm font-semibold text-slate-200 transition-colors hover:border-emerald-500/50 disabled:opacity-50"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-wellness-border bg-wellness-darkBg px-3.5 text-sm font-semibold text-cocoa transition-colors hover:border-rose/50 disabled:opacity-50"
             >
               {lookingUp ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -1497,7 +1497,7 @@ function PatientStep({
             </button>
           </div>
           {lookupMessage ? (
-            <p className="mt-1.5 text-xs text-slate-400">{lookupMessage}</p>
+            <p className="mt-1.5 text-xs text-warm-muted">{lookupMessage}</p>
           ) : null}
         </div>
 
@@ -1558,17 +1558,17 @@ function PatientStep({
                 className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left transition-all active:scale-[0.99] ${
                   active
                     ? option.active
-                    : "border-wellness-border bg-wellness-darkBg hover:border-emerald-500/40"
+                    : "border-wellness-border bg-wellness-darkBg hover:border-rose/40"
                 }`}
               >
                 <span
                   className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${option.dot}`}
                 />
                 <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-white">
+                  <span className="block text-sm font-semibold text-cocoa">
                     {option.emoji} {option.title}
                   </span>
-                  <span className="mt-0.5 block text-xs text-slate-400">
+                  <span className="mt-0.5 block text-xs text-warm-muted">
                     {option.hint}
                   </span>
                 </span>
@@ -1658,8 +1658,8 @@ function PaymentStep({
   onCopyPhone: () => void;
 }) {
   const inputClass =
-    "w-full rounded-xl border border-wellness-border bg-wellness-darkBg px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#00C48C]/60 focus:outline-none";
-  const labelClass = "mb-1.5 block text-xs font-semibold text-slate-400";
+    "w-full rounded-xl border border-wellness-border bg-wellness-darkBg px-3.5 py-2.5 text-sm text-cocoa placeholder:text-warm-muted focus:border-[#C98A8A]/60 focus:outline-none";
+  const labelClass = "mb-1.5 block text-xs font-semibold text-warm-muted";
   const methods =
     paymentInfo && paymentInfo.payment_methods.length > 0
       ? paymentInfo.payment_methods
@@ -1668,34 +1668,34 @@ function PaymentStep({
   return (
     <div className="space-y-4">
       <StepTitle
-        icon={<QrCode className="h-4 w-4 text-[#00C48C]" />}
+        icon={<QrCode className="h-4 w-4 text-[#C98A8A]" />}
         title="Pago del adelanto (50%)"
       />
 
       <div className="grid gap-4 md:grid-cols-2">
         {/* Columna izquierda: resumen + QR */}
         <div className="space-y-4">
-          <div className="rounded-2xl border border-emerald-500/20 bg-emerald-950/20 p-4">
+          <div className="rounded-2xl border border-rose/20 bg-rose-soft/50 p-4">
             <div className="flex items-center justify-between gap-2 text-sm">
-              <span className="text-slate-300">
+              <span className="text-warm-gray">
                 {isPackage ? "Paquete" : "Servicio"}:{" "}
-                <span className="font-semibold text-white">{itemName}</span>
+                <span className="font-semibold text-cocoa">{itemName}</span>
               </span>
             </div>
             <div className="mt-3 flex items-end justify-between">
               <div>
-                <p className="text-[11px] uppercase tracking-wide text-slate-400">
+                <p className="text-[11px] uppercase tracking-wide text-warm-muted">
                   Total
                 </p>
-                <p className="text-lg font-bold text-white">
+                <p className="text-lg font-bold text-cocoa">
                   {formatSoles(totalPrice)}
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-[11px] uppercase tracking-wide text-slate-400">
+                <p className="text-[11px] uppercase tracking-wide text-warm-muted">
                   Adelanto a pagar
                 </p>
-                <p className="text-lg font-bold text-[#00C48C]">
+                <p className="text-lg font-bold text-[#C98A8A]">
                   {formatSoles(Number(advanceAmount) || 0)}
                 </p>
               </div>
@@ -1703,7 +1703,7 @@ function PaymentStep({
           </div>
 
           <div className="flex flex-col items-center rounded-2xl border border-wellness-border bg-wellness-card/60 p-4">
-            <div className="w-64 max-w-full overflow-hidden rounded-2xl border border-purple-500/30 bg-[#3b0764]/40 shadow-lg shadow-purple-950/40 sm:w-72">
+            <div className="w-64 max-w-full overflow-hidden rounded-2xl border border-rose/30 bg-white shadow-lg shadow-[#c98a8a]/15 sm:w-72">
               {/* eslint-disable-next-line @next/next/no-img-element -- QR remoto del backend o asset local */}
               <img
                 src={paymentInfo?.qr_url ?? LOCAL_PAYMENT_QR}
@@ -1715,16 +1715,16 @@ function PaymentStep({
             <a
               href={paymentInfo?.qr_url ?? LOCAL_PAYMENT_QR}
               download="qr-pago-quiropraxia.jpeg"
-              className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#00C48C]/40 bg-[#00C48C]/10 px-3.5 py-1.5 text-xs font-semibold text-[#00C48C] transition-colors hover:bg-[#00C48C]/20"
+              className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#C98A8A]/40 bg-[#C98A8A]/10 px-3.5 py-1.5 text-xs font-semibold text-[#C98A8A] transition-colors hover:bg-[#C98A8A]/20"
             >
               <Download className="h-3.5 w-3.5" />
               Descargar QR
             </a>
 
             {paymentInfo?.account_holder ? (
-              <p className="mt-3 text-center text-sm text-slate-300">
+              <p className="mt-3 text-center text-sm text-warm-gray">
                 Titular:{" "}
-                <strong className="font-bold text-white">
+                <strong className="font-bold text-cocoa">
                   {paymentInfo.account_holder}
                 </strong>
               </p>
@@ -1734,7 +1734,7 @@ function PaymentStep({
               <button
                 type="button"
                 onClick={onCopyPhone}
-                className="mt-2 inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/20"
+                className="mt-2 inline-flex items-center gap-2 rounded-full bg-rose/10 px-3 py-1.5 text-xs font-semibold text-rose-deep transition-colors hover:bg-rose/20"
               >
                 <Copy className="h-3.5 w-3.5" />
                 {copiedPhone ? "¡Número copiado!" : paymentInfo.phone}
@@ -1742,13 +1742,13 @@ function PaymentStep({
             ) : null}
 
             {paymentInfo?.bank_info ? (
-              <p className="mt-2 whitespace-pre-line text-center text-xs text-slate-400">
+              <p className="mt-2 whitespace-pre-line text-center text-xs text-warm-muted">
                 {paymentInfo.bank_info}
               </p>
             ) : null}
           </div>
 
-          <p className="rounded-lg border border-wellness-border bg-wellness-card/60 px-3 py-2 text-xs text-slate-400">
+          <p className="rounded-lg border border-wellness-border bg-wellness-card/60 px-3 py-2 text-xs text-warm-muted">
             Escanea el código QR desde tu app bancaria o transfiere al número
             indicado. Luego registra tu número de operación y adjunta tu
             comprobante.
@@ -1769,8 +1769,8 @@ function PaymentStep({
                     onClick={() => onChangePaymentMethod(method.value)}
                     className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-all active:scale-[0.96] ${
                       active
-                        ? "border-[#00C48C]/60 bg-[#00C48C]/15 text-white shadow-sm shadow-emerald-500/20"
-                        : "border-wellness-border bg-wellness-card/60 text-slate-300 hover:border-[#00C48C]/40"
+                        ? "border-[#C98A8A]/60 bg-[#C98A8A]/15 text-cocoa shadow-sm shadow-rose/20"
+                        : "border-wellness-border bg-wellness-card/60 text-warm-gray hover:border-[#C98A8A]/40"
                     }`}
                   >
                     {method.label}
@@ -1812,7 +1812,7 @@ function PaymentStep({
               placeholder="Ej: 01234567"
               className={inputClass}
             />
-            <p className="mt-1 text-[11px] text-slate-500">
+            <p className="mt-1 text-[11px] text-warm-muted">
               Aparece en tu app de Yape/Plin o en la constancia de transferencia.
             </p>
           </div>
@@ -1821,7 +1821,7 @@ function PaymentStep({
             <label className={labelClass}>
               Comprobante / voucher (opcional pero recomendado)
             </label>
-            <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-white/15 bg-wellness-darkBg px-4 py-5 text-center transition-colors hover:border-[#00C48C]/50">
+            <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-sand-deep bg-wellness-darkBg px-4 py-5 text-center transition-colors hover:border-[#C98A8A]/50">
               <input
                 type="file"
                 accept="image/*"
@@ -1835,18 +1835,18 @@ function PaymentStep({
                 <img
                   src={voucherPreview}
                   alt="Vista previa del voucher"
-                  className="h-28 rounded-lg border border-white/10 object-contain"
+                  className="h-28 rounded-lg border border-sand object-contain"
                 />
               ) : (
                 <>
-                  <ImagePlus className="h-6 w-6 text-[#00C48C]" />
-                  <span className="text-xs text-slate-300">
+                  <ImagePlus className="h-6 w-6 text-[#C98A8A]" />
+                  <span className="text-xs text-warm-gray">
                     Adjunta la captura de tu pago
                   </span>
                 </>
               )}
               {voucherFile ? (
-                <span className="inline-flex items-center gap-1 text-[11px] text-slate-400">
+                <span className="inline-flex items-center gap-1 text-[11px] text-warm-muted">
                   <Upload className="h-3 w-3" />
                   {voucherFile.name}
                 </span>
@@ -1855,7 +1855,7 @@ function PaymentStep({
           </div>
 
           {paymentInfoError ? (
-            <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+            <p className="rounded-lg border border-[#d8b26a]/40 bg-[#fbf3e3] px-3 py-2 text-xs text-[#8a6a2f]">
               {paymentInfoError}
             </p>
           ) : null}
@@ -1874,15 +1874,15 @@ function SuccessStep({
 }) {
   return (
     <div className="flex flex-col items-center gap-3 py-10 text-center">
-      <span className="animate-glow-pulse grid h-16 w-16 place-items-center rounded-full bg-emerald-500/15 text-emerald-300">
+      <span className="animate-glow-pulse grid h-16 w-16 place-items-center rounded-full bg-rose-soft text-rose-deep">
         <CircleCheckBig className="h-8 w-8" />
       </span>
-      <h4 className="text-xl font-bold text-white">
+      <h4 className="text-xl font-bold text-cocoa">
         {isPackage
           ? "¡Tu paquete ha sido solicitado!"
           : "¡Tu solicitud ha sido registrada!"}
       </h4>
-      <p className="max-w-md text-sm leading-relaxed text-slate-300">
+      <p className="max-w-md text-sm leading-relaxed text-warm-gray">
         {operationNumber
           ? `¡Reserva recibida! Registramos tu comprobante con N° de operación ${operationNumber}. `
           : ""}

@@ -76,11 +76,11 @@ export function OperatingHoursSkeleton() {
       {[1, 2, 3, 4, 5, 6].map((key) => (
         <div
           key={key}
-          className="animate-pulse rounded-2xl border border-white/5 bg-slate-900/40 p-5"
+          className="animate-pulse rounded-2xl border border-sand bg-white/70 p-5"
         >
-          <div className="h-4 w-1/2 rounded bg-white/10" />
-          <div className="mt-4 h-9 rounded-xl bg-white/10" />
-          <div className="mt-2 h-9 rounded-xl bg-white/10" />
+          <div className="h-4 w-1/2 rounded bg-sand" />
+          <div className="mt-4 h-9 rounded-xl bg-sand" />
+          <div className="mt-2 h-9 rounded-xl bg-sand" />
         </div>
       ))}
     </div>
@@ -135,18 +135,18 @@ export default function OperatingHoursSection() {
         />
 
         <Reveal className="mt-12">
-          <div className="overflow-hidden rounded-3xl border border-emerald-500/20 bg-slate-900/60 shadow-2xl shadow-emerald-950/40 backdrop-blur-xl">
+          <div className="overflow-hidden rounded-3xl border border-sand bg-white shadow-xl shadow-[#b08d79]/10">
             {/* Encabezado del bloque */}
-            <div className="relative flex flex-col gap-4 border-b border-white/5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7 lg:p-8">
+            <div className="relative flex flex-col gap-4 border-b border-sand p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7 lg:p-8">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-16 -top-24 h-56 w-56 rounded-full bg-emerald-500/10 blur-3xl"
+                className="pointer-events-none absolute -right-16 -top-24 h-56 w-56 rounded-full bg-rose-soft/70 blur-3xl"
               />
               <div className="relative">
-                <h3 className="text-lg font-bold tracking-tight text-white sm:text-xl">
+                <h3 className="font-display text-xl font-medium tracking-tight text-cocoa sm:text-2xl">
                   Agenda semanal de atención
                 </h3>
-                <p className="mt-1 max-w-xl text-sm leading-relaxed text-slate-400">
+                <p className="mt-1 max-w-xl text-sm leading-relaxed text-warm-gray">
                   Dos turnos diarios con receso de mediodía para desinfección y
                   refrigerio del equipo clínico.
                 </p>
@@ -161,12 +161,12 @@ export default function OperatingHoursSection() {
               ) : null}
 
               {error ? (
-                <div className="mx-auto max-w-md rounded-2xl border border-white/5 bg-slate-900/40 p-8 text-center">
-                  <p className="text-sm text-slate-300">{error}</p>
+                <div className="mx-auto max-w-md rounded-2xl border border-sand bg-cream/70 p-8 text-center">
+                  <p className="text-sm text-warm-gray">{error}</p>
                   <button
                     type="button"
                     onClick={() => void load()}
-                    className="mt-4 inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-wellness-primary to-wellness-accent px-5 py-2.5 text-sm font-semibold text-white active:scale-[0.97]"
+                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-rose-deep px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-rose active:scale-[0.97]"
                   >
                     <RefreshCw className="h-4 w-4" aria-hidden="true" />
                     Reintentar
@@ -194,19 +194,21 @@ export default function OperatingHoursSection() {
 
             {/* Notas operativas al pie */}
             {schedules && schedules.length > 0 ? (
-              <div className="border-t border-white/5 bg-slate-950/30 p-4 sm:p-6 lg:p-8">
+              <div className="border-t border-sand bg-cream/60 p-4 sm:p-6 lg:p-8">
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {NOTES.map(({ icon: Icon, title, text }) => (
                     <div
                       key={title}
-                      className="flex items-start gap-3 rounded-2xl border border-white/5 bg-slate-900/40 p-4"
+                      className="flex items-start gap-3 rounded-2xl border border-sand bg-white p-4"
                     >
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-emerald-400">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-rose-soft text-rose-deep">
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-white">{title}</p>
-                        <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
+                        <p className="text-sm font-semibold text-cocoa">
+                          {title}
+                        </p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-warm-gray">
                           {text}
                         </p>
                       </div>
@@ -218,7 +220,7 @@ export default function OperatingHoursSection() {
                   <button
                     type="button"
                     onClick={() => openBookingModal()}
-                    className="btn-glow inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-wellness-primary to-wellness-accent px-6 text-sm font-semibold text-white active:scale-[0.97] sm:w-auto"
+                    className="btn-glow inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-rose-deep px-6 text-sm font-semibold text-white transition-colors hover:bg-rose active:scale-[0.97] sm:w-auto"
                   >
                     <CalendarCheck className="h-4 w-4" aria-hidden="true" />
                     Agendar ahora
@@ -236,10 +238,10 @@ export default function OperatingHoursSection() {
 function StatusBadge({ state }: { state: boolean | null }) {
   if (state === true) {
     return (
-      <span className="relative inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-emerald-300">
+      <span className="relative inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-rose/30 bg-rose-soft px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-rose-deep">
         <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose opacity-75" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-rose-deep" />
         </span>
         Abierto ahora
       </span>
@@ -248,16 +250,16 @@ function StatusBadge({ state }: { state: boolean | null }) {
 
   if (state === false) {
     return (
-      <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-slate-400">
-        <span className="h-2 w-2 rounded-full bg-slate-500" />
+      <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-sand bg-cream px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-warm-muted">
+        <span className="h-2 w-2 rounded-full bg-taupe/60" />
         Cerrado en este momento
       </span>
     );
   }
 
   return (
-    <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-slate-500">
-      <span className="h-2 w-2 animate-pulse rounded-full bg-slate-500" />
+    <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-sand bg-cream px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-warm-muted">
+      <span className="h-2 w-2 animate-pulse rounded-full bg-taupe/60" />
       Verificando estado
     </span>
   );
@@ -277,26 +279,26 @@ function DayCard({
     <div
       className={`relative flex h-full flex-col gap-3 rounded-2xl border p-4 transition-all duration-300 sm:p-5 ${
         isToday
-          ? "border-emerald-500/40 bg-emerald-950/20"
-          : "border-white/5 bg-slate-900/40"
-      } ${open ? "hover:border-emerald-500/30" : "opacity-80"}`}
+          ? "border-rose/40 bg-rose-soft/40"
+          : "border-sand bg-cream/50"
+      } ${open ? "hover:border-rose/30" : "opacity-75"}`}
     >
       <div className="flex items-center justify-between gap-2">
-        <h4 className="flex items-center gap-2 text-sm font-bold text-white">
+        <h4 className="flex items-center gap-2 text-sm font-bold text-cocoa">
           {schedule.day_name}
           {isToday ? (
-            <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-300">
+            <span className="rounded-full bg-rose-deep px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
               Hoy
             </span>
           ) : null}
         </h4>
         {open ? (
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-emerald-400">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-taupe-deep">
+            <span className="h-1.5 w-1.5 rounded-full bg-rose" />
             Abierto
           </span>
         ) : (
-          <span className="inline-flex shrink-0 rounded-full bg-white/5 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-slate-500">
+          <span className="inline-flex shrink-0 rounded-full bg-sand px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-warm-muted">
             Sin atención
           </span>
         )}
@@ -317,7 +319,7 @@ function DayCard({
           />
         </div>
       ) : (
-        <p className="text-xs leading-relaxed text-slate-500">
+        <p className="text-xs leading-relaxed text-warm-muted">
           Cerrado este día. Elige otra fecha para tu cita.
         </p>
       )}
@@ -335,21 +337,21 @@ function ShiftRow({
   range: ScheduleShift | null;
 }) {
   return (
-    <div className="flex items-center justify-between gap-3 rounded-xl bg-slate-950/50 px-3 py-2.5">
-      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300">
-        <span className="text-wellness-400">{icon}</span>
+    <div className="flex items-center justify-between gap-3 rounded-xl bg-white/80 px-3 py-2.5">
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-warm-gray">
+        <span className="text-taupe">{icon}</span>
         {label}
       </span>
-      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-100">
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-cocoa">
         {range ? (
           <>
-            <Clock className="h-3 w-3 text-slate-500" aria-hidden="true" />
+            <Clock className="h-3 w-3 text-taupe" aria-hidden="true" />
             <span className="whitespace-nowrap">
               {formatClock(range.start)} – {formatClock(range.end)}
             </span>
           </>
         ) : (
-          <span className="text-slate-500">No disponible</span>
+          <span className="text-warm-muted">No disponible</span>
         )}
       </span>
     </div>
@@ -358,13 +360,13 @@ function ShiftRow({
 
 function Recess() {
   return (
-    <div className="flex items-center gap-2 px-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-      <span className="h-px flex-1 bg-white/10" />
+    <div className="flex items-center gap-2 px-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-warm-muted">
+      <span className="h-px flex-1 bg-taupe/20" />
       <span className="inline-flex items-center gap-1 whitespace-nowrap">
         <Coffee className="h-3 w-3" aria-hidden="true" />
         Receso · desinfección
       </span>
-      <span className="h-px flex-1 bg-white/10" />
+      <span className="h-px flex-1 bg-taupe/20" />
     </div>
   );
 }

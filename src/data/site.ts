@@ -30,9 +30,9 @@ export const SPECIALTIES = [
 ];
 
 export const NAV_LINKS = [
-  { label: "Inicio", href: "#inicio" },
-  { label: "Servicios", href: "#servicios" },
-  { label: "Paquetes", href: "#paquetes" },
-  { label: "Horarios", href: "#horarios" },
-  { label: "Nosotros", href: "#nosotros" },
+  { label: "Inicio", href: "/#inicio" },
+  { label: "Servicios", href: "/#servicios" },
+  { label: "Paquetes", href: "/servicios/paquetes" },
+  { label: "Horarios", href: "/#horarios" },
+  { label: "Nosotros", href: "/#nosotros" },
 ];

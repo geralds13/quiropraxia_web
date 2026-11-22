@@ -18,14 +18,14 @@ export function SectionHeading({
     <Reveal
       className={`max-w-3xl ${centered ? "mx-auto text-center" : "text-left"}`}
     >
-      <span className="inline-flex items-center gap-2 rounded-full border border-wellness-500/30 bg-wellness-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.18em] text-wellness-400">
+      <span className="inline-flex items-center gap-2 rounded-full border border-rose/30 bg-white/70 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.18em] text-rose-deep">
         {eyebrow}
       </span>
-      <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+      <h2 className="mt-4 font-display text-3xl font-medium tracking-tight text-cocoa sm:text-4xl">
         {title}
       </h2>
       {description ? (
-        <p className="mt-4 text-base leading-relaxed text-slate-300">
+        <p className="mt-4 text-base leading-relaxed text-warm-gray">
           {description}
         </p>
       ) : null}

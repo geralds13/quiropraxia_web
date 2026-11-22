@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+
+import { BookingProvider } from "@/components/BookingProvider";
+import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
+
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,15 +18,17 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Quiropraxia Bienestar | Alivio del dolor, alineación vertebral y bienestar integral",
+  title: "Quiropraxia Bienestar | Cuidado cálido para tu cuerpo y bienestar",
   description:
-    "Centro de quiropraxia clínica y bienestar: ajustes vertebrales, terapia manual y programas personalizados para recuperar tu biomecánica sin fármacos invasivos.",
+    "Centro de quiropraxia y bienestar femenino: ajustes vertebrales, masajes terapéuticos, drenaje linfático, sauna y acompañamiento en el embarazo y posparto.",
   keywords: [
     "quiropraxia",
-    "bienestar",
-    "terapia manual",
-    "alineación vertebral",
-    "alivio del dolor",
+    "bienestar femenino",
+    "masajes terapéuticos",
+    "drenaje linfático",
+    "prenatal",
+    "postparto",
+    "Tarapoto",
   ],
 };
 
@@ -31,8 +38,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="es"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-wellness-darkBg text-wellness-text">
-        {children}
+      <body className="flex min-h-full flex-col bg-cream text-cocoa">
+        <BookingProvider>
+          <Navbar />
+          <div className="flex flex-1 flex-col">{children}</div>
+          <Footer />
+        </BookingProvider>
       </body>
     </html>
   );
