@@ -12,7 +12,7 @@ export const CONTACT: WellnessContact = {
     "Referencia: por la Clínica Trinidad, Tarapoto, San Martín.",
   hours: [
     { days: "Lunes a Viernes", time: "8:00 a.m. – 8:00 p.m." },
-    { days: "Sábados", time: "9:00 a.m. – 2:00 p.m." },
+    { days: "Sábados", time: "6:00 p.m. – 11:00 p.m." },
     { days: "Domingos", time: "Cerrado" },
   ],
 };
