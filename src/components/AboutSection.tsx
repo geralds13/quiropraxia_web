@@ -1,35 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Leaf } from "lucide-react";
 
 import { Reveal } from "@/components/Reveal";
-
-function MotherIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 64 64"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <circle cx="35" cy="10.5" r="6.5" />
-      <path d="M30 17.5c-3.6 4.6-5.2 9.2-5.7 13.8-.4 3.7.6 7 2.6 9.8" />
-      <path d="M30 17.5c5.2 2 7.8 6.1 8.3 11.8.5 6.1-2.1 10.7-6.7 12.7" />
-      <path d="M24.6 31.4c3.6-.6 7.6.4 10.2 3.4" />
-      <path d="M27.6 43.2 24.8 57" />
-      <path d="M33.2 43.2 36.4 57" />
-      <path d="M21.2 57h7.4M33 57h7.4" />
-      <path
-        d="M38 36.8c-1.6-1.3-3.8.1-3.8 2 0 2.4 3.8 4.7 3.8 4.7s3.8-2.3 3.8-4.7c0-1.9-2.2-3.3-3.8-2Z"
-        fill="currentColor"
-        stroke="none"
-      />
-    </svg>
-  );
-}
 
 export default function AboutSection() {
   return (
@@ -97,7 +70,13 @@ export default function AboutSection() {
                 />
 
                 <div className="relative flex items-center gap-4 pr-6 sm:gap-6 sm:pr-10">
-                  <MotherIcon className="h-16 w-16 shrink-0 text-rose-deep sm:h-20 sm:w-20" />
+                  <Image
+                    src="/assets/img/image.png"
+                    alt="Ilustración de una mujer gestante"
+                    width={160}
+                    height={160}
+                    className="h-16 w-16 shrink-0 rounded-2xl object-cover sm:h-20 sm:w-20"
+                  />
                   <span
                     aria-hidden="true"
                     className="h-16 w-px shrink-0 bg-rose/40 sm:h-20"
