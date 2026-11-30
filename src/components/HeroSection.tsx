@@ -17,9 +17,9 @@ import { Reveal } from "@/components/Reveal";
 import { BRAND, SPECIALTIES } from "@/data/site";
 
 const TRUST = [
-  { icon: ShieldCheck, label: "Profesionales certificados" },
-  { icon: Sparkles, label: "Atención personalizada" },
-  { icon: UserCheck, label: "Sin fármacos invasivos" },
+  { icon: ShieldCheck, label: "Atención personalizada" },
+  { icon: Sparkles, label: "Cuidado integral del cuerpo" },
+  { icon: UserCheck, label: "Seguimiento terapéutico" },
 ];
 
 export default function HeroSection() {
@@ -56,10 +56,11 @@ export default function HeroSection() {
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-warm-gray sm:text-lg">
-              Terapias quiroprácticas, masajes especializados y rituales de
-              bienestar pensados para la mujer. Te acompañamos con calidez en
-              cada etapa: alivio del dolor, equilibrio corporal y cuidado
-              integral durante el embarazo y el posparto.
+              Terapias quiroprácticas, masajes especializados y experiencias de
+              bienestar diseñadas para acompañarte en cada etapa de tu vida. Te
+              brindamos una atención personalizada, enfocada en el alivio del
+              dolor, la movilidad y el cuidado integral del cuerpo, con especial
+              dedicación al bienestar femenino.
             </p>
 
             <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row sm:justify-center lg:w-auto lg:justify-start">
