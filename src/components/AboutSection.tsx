@@ -116,8 +116,8 @@ export default function AboutSection() {
               <p className="mt-6 text-base leading-relaxed text-warm-gray sm:text-lg">
                 Acompañamos a la mujer en las diferentes etapas de su vida,
                 brindando atención corporal adaptada durante el embarazo y el
-                posparto, drenaje linfático, masajes especializados y cuidados
-                orientados a su bienestar físico y emocional.
+                posparto, masajes especializados y cuidados orientados a su
+                bienestar físico y emocional.
               </p>
             </Reveal>
 
