@@ -11,12 +11,14 @@ import {
 
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import {
   getCategoryHref,
   getCategoryMeta,
   PACKAGES_CATEGORY,
   PACKAGE_CATEGORY_SLUG,
 } from "@/data/categories";
+import { CONTACT } from "@/data/site";
 import { formatSoles } from "@/lib/format";
 import { getPublicPackages, getPublicServices } from "@/services/wellnessService";
 import type { PublicPackage, PublicService } from "@/types/wellness";
@@ -277,8 +279,21 @@ export default function CategoriesSection() {
                       tratamiento que mejor acompaña tu momento.
                     </p>
                   </div>
-                  <div className="mt-6 border-t border-taupe/20 pt-4 text-sm font-semibold text-taupe-deep">
-                    Te acompañamos a decidir
+                  <div className="mt-6 border-t border-taupe/20 pt-4">
+                    <p className="text-sm font-semibold text-taupe-deep">
+                      Te acompañamos a decidir
+                    </p>
+                    <a
+                      href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(
+                        "Hola, me gustaría recibir orientación para elegir el tratamiento que mejor se adapte a mi caso.",
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-2 rounded-full border border-rose/30 bg-white/70 px-4 py-2 text-sm font-semibold text-rose-deep transition-colors hover:border-rose/60 hover:bg-white"
+                    >
+                      <WhatsAppIcon className="h-4 w-4" />
+                      Consultar por WhatsApp
+                    </a>
                   </div>
                 </div>
               </Reveal>
