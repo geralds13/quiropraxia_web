@@ -28,6 +28,15 @@ import {
 
 import { formatDuration, formatSoles } from "@/lib/format";
 import {
+  DEFAULT_DOCUMENT_TYPE,
+  DOCUMENT_TYPE_OPTIONS,
+  getDocumentTypeOption,
+  normalizeDocumentType,
+  sanitizeDocumentNumber,
+  validateDocumentNumber,
+} from "@/lib/document-types";
+import type { DocumentTypeOption } from "@/lib/document-types";
+import {
   BookingApiError,
   createWebBooking,
   getAvailability,
@@ -137,6 +146,8 @@ export default function BookingModal({
   const [professionalsError, setProfessionalsError] = useState<string | null>(
     null,
   );
+  const [documentType, setDocumentType] = useState(DEFAULT_DOCUMENT_TYPE);
+  const documentOption = getDocumentTypeOption(documentType);
   const [dni, setDni] = useState("");
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
@@ -331,6 +342,7 @@ export default function BookingModal({
   }, [requestClose]);
 
   const runLookup = useCallback(async (value: string) => {
+    if (documentType !== "DNI") return;
     setLookingUp(true);
     setLookupMessage(null);
     try {
@@ -354,13 +366,22 @@ export default function BookingModal({
     } finally {
       setLookingUp(false);
     }
-  }, []);
+  }, [documentType]);
 
   function handleDniChange(value: string) {
-    const digits = value.replace(/\D/g, "").slice(0, 8);
-    setDni(digits);
+    const cleaned = sanitizeDocumentNumber(value, documentType);
+    setDni(cleaned);
     setLookupMessage(null);
-    if (digits.length === 8) void runLookup(digits);
+    if (documentType === "DNI" && cleaned.length === 8) {
+      void runLookup(cleaned);
+    }
+  }
+
+  function handleDocumentTypeChange(value: string) {
+    const nextType = normalizeDocumentType(value);
+    setDocumentType(nextType);
+    setDni((current) => sanitizeDocumentNumber(current, nextType));
+    setLookupMessage(null);
   }
 
   const maxReachable = useMemo(() => {
@@ -406,8 +427,9 @@ export default function BookingModal({
       return;
     }
     if (step === 3) {
-      if (dni.length !== 8) {
-        setFormError("Ingresa un DNI válido de 8 dígitos.");
+      const documentError = validateDocumentNumber(documentType, dni);
+      if (documentError) {
+        setFormError(documentError);
         return;
       }
       if (!fullName.trim()) {
@@ -439,6 +461,7 @@ export default function BookingModal({
         booking_type: bookingType,
         service_id: serviceId ?? undefined,
         package_id: isPackage ? packageId ?? undefined : undefined,
+        document_type: documentType,
         document_number: dni,
         full_name: fullName.trim(),
         phone: phone.trim(),
@@ -671,6 +694,8 @@ export default function BookingModal({
 
           {step === 3 ? (
             <PatientStep
+              documentType={documentType}
+              documentOption={documentOption}
               dni={dni}
               fullName={fullName}
               phone={phone}
@@ -680,8 +705,9 @@ export default function BookingModal({
               medicalAlerts={medicalAlerts}
               lookingUp={lookingUp}
               lookupMessage={lookupMessage}
+              onChangeDocumentType={handleDocumentTypeChange}
               onChangeDni={handleDniChange}
-              onLookup={() => dni.length === 8 && void runLookup(dni)}
+              onLookup={() => documentType === "DNI" && dni.length === 8 && void runLookup(dni)}
               onChangeFullName={setFullName}
               onChangePhone={setPhone}
               onChangeEmail={setEmail}
@@ -1422,6 +1448,8 @@ function AvailabilitySkeleton() {
 }
 
 function PatientStep({
+  documentType,
+  documentOption,
   dni,
   fullName,
   phone,
@@ -1431,6 +1459,7 @@ function PatientStep({
   medicalAlerts,
   lookingUp,
   lookupMessage,
+  onChangeDocumentType,
   onChangeDni,
   onLookup,
   onChangeFullName,
@@ -1440,6 +1469,8 @@ function PatientStep({
   onChangeAlertLevel,
   onChangeMedicalAlerts,
 }: {
+  documentType: string;
+  documentOption: DocumentTypeOption;
   dni: string;
   fullName: string;
   phone: string;
@@ -1449,6 +1480,7 @@ function PatientStep({
   medicalAlerts: string;
   lookingUp: boolean;
   lookupMessage: string | null;
+  onChangeDocumentType: (value: string) => void;
   onChangeDni: (value: string) => void;
   onLookup: () => void;
   onChangeFullName: (value: string) => void;
@@ -1470,34 +1502,60 @@ function PatientStep({
           title="Tus datos de contacto"
         />
         <div>
+          <label htmlFor="bk-doc-type" className={labelClass}>
+            Tipo de documento
+          </label>
+          <select
+            id="bk-doc-type"
+            value={documentType}
+            onChange={(event) => onChangeDocumentType(event.target.value)}
+            className={inputClass}
+          >
+            {DOCUMENT_TYPE_OPTIONS.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
           <label htmlFor="bk-dni" className={labelClass}>
-            DNI
+            Número de documento
           </label>
           <div className="flex gap-2">
             <input
               id="bk-dni"
-              inputMode="numeric"
+              inputMode={documentOption.inputMode}
+              maxLength={documentOption.maxLength}
+              autoComplete="off"
               value={dni}
               onChange={(event) => onChangeDni(event.target.value)}
-              placeholder="8 dígitos"
+              placeholder={documentOption.placeholder}
               className={inputClass}
             />
-            <button
-              type="button"
-              onClick={onLookup}
-              disabled={dni.length !== 8 || lookingUp}
-              aria-label="Consultar RENIEC"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-wellness-border bg-wellness-darkBg px-3.5 text-sm font-semibold text-cocoa transition-colors hover:border-rose/50 disabled:opacity-50"
-            >
-              {lookingUp ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Search className="h-4 w-4" />
-              )}
-            </button>
+            {documentOption.lookup ? (
+              <button
+                type="button"
+                onClick={onLookup}
+                disabled={dni.length !== 8 || lookingUp}
+                aria-label="Consultar RENIEC"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-wellness-border bg-wellness-darkBg px-3.5 text-sm font-semibold text-cocoa transition-colors hover:border-rose/50 disabled:opacity-50"
+              >
+                {lookingUp ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Search className="h-4 w-4" />
+                )}
+              </button>
+            ) : null}
           </div>
           {lookupMessage ? (
             <p className="mt-1.5 text-xs text-warm-muted">{lookupMessage}</p>
+          ) : documentOption.value === "CE" ? (
+            <p className="mt-1.5 text-xs text-warm-muted">
+              Acepta entre 9 y 12 caracteres alfanuméricos.
+            </p>
           ) : null}
         </div>
 

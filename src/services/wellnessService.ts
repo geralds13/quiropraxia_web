@@ -376,6 +376,7 @@ export async function createWebBooking(
       booking_type: input.booking_type,
       service_id: input.service_id,
       package_id: input.package_id,
+      document_type: input.document_type,
       document_number: input.document_number,
       full_name: input.full_name,
       phone: input.phone,

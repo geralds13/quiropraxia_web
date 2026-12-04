@@ -137,6 +137,7 @@ export interface BookingInput {
   service_id?: number;
   package_id?: number;
   booking_type?: BookingType;
+  document_type?: string;
   document_number: string;
   full_name: string;
   phone: string;
